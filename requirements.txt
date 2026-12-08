@@ -6,3 +6,5 @@ gunicorn==27.0.1
 whitenoise==6.12.0
 dj-database-url==3.1.2
 psycopg[binary]==3.3.9
+google-genai==3.8.0
+python-dotenv==1.2.4

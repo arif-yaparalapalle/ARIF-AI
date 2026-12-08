@@ -2,6 +2,7 @@ import json
 import logging
 import re
 import ollama
+from .ai_provider import generate_ai_response
 
 from indic_transliteration import sanscript
 from indic_transliteration.sanscript import transliterate
@@ -1571,30 +1572,11 @@ Always maintain your identity as A.R.I.F. AI.
 
         # GENERATE AI RESPONSE
 
-        response = ollama.chat(
-            model="gemma3:4b",
-            messages=messages,
-            options={
-                "num_ctx": 4096,
-                "num_predict": 1536
-            },
-            keep_alive="5m"
-        )
-
-        ai_reply = response["message"]["content"]
+        ai_reply = generate_ai_response(messages)
 
         print("RAW AI RESPONSE:", repr(ai_reply), flush=True)
 
-        print(
-            "OLLAMA RESPONSE METADATA:",
-            {
-                "done": response.get("done"),
-                "done_reason": response.get("done_reason"),
-                "prompt_eval_count": response.get("prompt_eval_count"),
-                "eval_count": response.get("eval_count"),
-            },
-            flush=True
-        )
+        
 
         # KEEP EXISTING ROMAN TELUGU BEHAVIOUR
 
