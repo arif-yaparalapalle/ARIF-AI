@@ -511,90 +511,87 @@ def detect_automation_command(message):
 def home(request):
     return render(request, "core/index.html")
 
-# HEALTH CHECK API
-
 def health_check(request):
-    model_name = "gemma3:4b"
+    import os
 
-    ollama_connected = False
-    model_installed = False
-    model_loaded = False
-    error_message = None
+    provider = os.getenv("AI_PROVIDER", "auto").strip().lower()
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
 
-    # 1. Check Ollama connection and installed models
-    try:
-        with urlopen(
-            "http://127.0.0.1:11434/api/tags",
-            timeout=3
-        ) as response:
+    if provider == "auto":
+        provider = "gemini" if api_key else "ollama"
 
-            if response.status == 200:
-                ollama_data = json.loads(
-                    response.read().decode("utf-8")
-                )
-                ollama_connected = True
+    if provider == "gemini":
+        configured = bool(api_key)
 
-                models = ollama_data.get("models", [])
+        return JsonResponse({
+            "project": "A.R.I.F. AI",
+            "backend": "online",
+            "ai_provider": "Gemini",
+            "ai_status": "configured" if configured else "not_configured",
+            "ollama": "not_required",
+            "model": os.getenv("GEMINI_MODEL", "Gemini"),
+            "model_installed": None,
+            "model_loaded": None,
+            "status": "online" if configured else "degraded",
+            "error": None if configured else "Gemini API key is missing.",
+        })
 
-                model_installed = any(
-                    model.get("name", "").split(":")[0] == "gemma3"
-                    and model.get("name", "").split(":")[-1] == "4b"
-                    for model in models
-                )
+    if provider == "ollama":
+        model_name = "gemma3:4b"
+        ollama_connected = False
+        model_installed = False
+        model_loaded = False
+        error_message = None
 
-    except Exception as error:
-        logger.warning("Ollama connection check failed: %s", error)
-        error_message = "Ollama is unavailable."
-
-    # 2. Check whether Gemma 3 is currently loaded
-    if ollama_connected and model_installed:
         try:
-            with urlopen(
-                "http://127.0.0.1:11434/api/ps",
-                timeout=3
-            ) as response:
+            request_obj = Request("http://127.0.0.1:11434/api/tags")
+            with urlopen(request_obj, timeout=3) as response:
+                data = json.loads(response.read().decode("utf-8"))
 
-                if response.status == 200:
-                    running_data = json.loads(
-                        response.read().decode("utf-8")
-                    )
+            ollama_connected = True
+            model_installed = any(
+                model.get("name") == model_name
+                for model in data.get("models", [])
+            )
 
-                    running_models = running_data.get("models", [])
+            request_obj = Request("http://127.0.0.1:11434/api/ps")
+            with urlopen(request_obj, timeout=3) as response:
+                running_data = json.loads(response.read().decode("utf-8"))
 
-                    model_loaded = any(
-                        model.get("name", "").split(":")[0] == "gemma3"
-                        and model.get("name", "").split(":")[-1] == "4b"
-                        for model in running_models
-                    )
+            model_loaded = any(
+                model.get("name") == model_name
+                for model in running_data.get("models", [])
+            )
 
         except Exception as error:
-            logger.warning(
-                "Ollama running-model check failed: %s", error
-            )
-            error_message = "Could not check loaded model status."
+            error_message = str(error)
 
-    # 3. Determine overall status
-    if not ollama_connected:
-        overall_status = "degraded"
+        overall_status = (
+            "online"
+            if ollama_connected and model_installed
+            else "degraded"
+        )
 
-    elif not model_installed:
-        overall_status = "model_missing"
+        return JsonResponse({
+            "project": "A.R.I.F. AI",
+            "backend": "online",
+            "ai_provider": "Ollama",
+            "ai_status": "connected" if ollama_connected else "disconnected",
+            "ollama": "connected" if ollama_connected else "disconnected",
+            "model": model_name,
+            "model_installed": model_installed,
+            "model_loaded": model_loaded,
+            "status": overall_status,
+            "error": error_message,
+        })
 
-    else:
-        overall_status = "online"
-
-    # 4. Return system status
     return JsonResponse({
         "project": "A.R.I.F. AI",
         "backend": "online",
-        "ollama": (
-            "connected" if ollama_connected else "disconnected"
-        ),
-        "model": model_name,
-        "model_installed": model_installed,
-        "model_loaded": model_loaded,
-        "status": overall_status,
-        "error": error_message,
+        "ai_provider": provider,
+        "ai_status": "unsupported",
+        "status": "degraded",
+        "error": "Unsupported AI provider.",
     })
 
 # SAVE PERSONAL MEMORY

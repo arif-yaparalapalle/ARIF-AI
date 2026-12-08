@@ -937,19 +937,18 @@
                     <span>Django Backend</span>
                     <strong id="status-backend">Checking...</strong>
                 </div>
-
-                <div class="system-status-row">
-                    <span>Ollama</span>
+                                <div class="system-status-row">
+                    <span>AI Provider</span>
                     <strong id="status-ollama">Checking...</strong>
                 </div>
 
                 <div class="system-status-row">
-                    <span>Gemma 3 Installed</span>
+                    <span>AI Model</span>
                     <strong id="status-installed">Checking...</strong>
                 </div>
 
                 <div class="system-status-row">
-                    <span>Gemma 3 Loaded</span>
+                    <span>Model Status</span>
                     <strong id="status-loaded">Checking...</strong>
                 </div>
             </div>
@@ -1536,26 +1535,32 @@ async function refreshSystemStatus() {
 
         const data = await response.json();
 
-        fields.backend.textContent = "Online";
+        fields.backend.textContent =
+            data.backend === "online" ? "Online" : "Offline";
+
         fields.ollama.textContent =
-            data.ollama === "connected" ? "Connected" : "Disconnected";
+            data.ai_provider || "Unknown";
 
         fields.installed.textContent =
-            data.model_installed ? "Installed" : "Not Installed";
+            data.model || "Unknown";
 
-        fields.loaded.textContent =
-            data.model_loaded ? "Loaded" : "Idle";
-
-        if (data.ollama !== "connected") {
-            fields.ollama.className = "status-offline";
+        if (data.ai_provider === "Gemini") {
+            fields.loaded.textContent =
+                data.ai_status === "configured"
+                    ? "Configured"
+                    : "Not Configured";
+        } else {
+            fields.loaded.textContent =
+                data.model_loaded ? "Loaded" :
+                data.model_installed ? "Idle" : "Unavailable";
         }
 
-        if (!data.model_installed) {
-            fields.installed.className = "status-offline";
+        if (data.status !== "online") {
+            fields.loaded.className = "status-offline";
         }
 
-        if (!data.model_loaded) {
-            fields.loaded.className = "status-idle";
+        if (data.backend !== "online") {
+            fields.backend.className = "status-offline";
         }
 
     } catch (error) {
