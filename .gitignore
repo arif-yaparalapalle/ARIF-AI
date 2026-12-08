@@ -24,3 +24,4 @@ __pycache__/
 db.sqlite3
 # Database Backup Files
 *.sqlite3.backup
+backend/staticfiles/
