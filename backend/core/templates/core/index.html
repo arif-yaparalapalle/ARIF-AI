@@ -868,6 +868,811 @@
 .system-status-row strong.status-idle {
     color: #ffc76b;
 }
+/* =========================================
+   A.R.I.F. AI - MOBILE RESPONSIVE FIX
+   Desktop design remains unchanged
+========================================= */
+
+@media (max-width: 760px) {
+
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        min-height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    body {
+        min-height: 100dvh;
+    }
+
+    .app-layout {
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        gap: 0;
+        overflow: hidden;
+    }
+
+    .chat-container {
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        min-height: 0;
+        max-width: 100%;
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    #chat-page {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        flex: 1;
+        overflow: hidden;
+    }
+
+    /* Header */
+
+    header {
+        flex: 0 0 auto;
+        padding: 58px 12px 12px;
+    }
+
+    .brand-mark {
+        width: 38px;
+        height: 38px;
+        margin-bottom: 6px;
+        border-radius: 12px;
+        font-size: 18px;
+    }
+
+    header h1 {
+        font-size: 22px;
+        letter-spacing: 3px;
+    }
+
+    header p {
+        max-width: 260px;
+        margin: 6px auto 0;
+        font-size: 10px;
+        line-height: 1.5;
+        letter-spacing: 1px;
+    }
+
+    .header-actions {
+        margin-top: 8px;
+    }
+
+    #sidebar-toggle {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        padding: 8px 11px;
+        z-index: 5;
+    }
+
+    #main-memory-button {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        padding: 8px 9px;
+        font-size: 11px;
+        z-index: 5;
+    }
+
+    /* Active Chat Bar */
+
+    .active-chat-bar {
+        flex: 0 0 auto;
+        min-height: 48px;
+        padding: 7px 10px;
+        gap: 6px;
+    }
+
+    .active-chat-name {
+        font-size: 12px;
+    }
+
+    #system-status-button {
+        padding: 8px 9px;
+        font-size: 11px;
+    }
+
+    #active-chat-menu-button {
+        width: 35px;
+        height: 35px;
+        font-size: 22px;
+    }
+
+    #system-status-panel {
+        width: min(260px, calc(100vw - 30px));
+        right: -38px;
+    }
+
+    .active-chat-menu {
+        width: 205px;
+        right: 0;
+    }
+
+    /* Chat Messages */
+
+    #chat-box {
+        flex: 1 1 0;
+        min-height: 0;
+        width: 100%;
+        padding: 14px 11px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .message {
+        max-width: 94%;
+        padding: 11px 13px;
+        margin-bottom: 13px;
+        font-size: 14px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    .markdown-content {
+        max-width: 100%;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .markdown-content ul,
+    .markdown-content ol {
+        padding-left: 20px;
+    }
+
+    .code-block {
+        max-width: 100%;
+    }
+
+    .code-block pre {
+        max-width: 100%;
+        padding: 12px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .code-block pre code {
+        font-size: 12px;
+    }
+
+    /* Voice Status */
+
+    #voice-status {
+        flex: 0 0 auto;
+        min-height: 25px;
+        padding: 5px 8px;
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    /* Voice Recording */
+
+    .voice-recording-bar {
+        flex: 0 0 auto;
+        gap: 8px;
+        padding: 8px 10px;
+    }
+
+    .voice-cancel,
+    .voice-send {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+    }
+
+    #voice-recording-text {
+        max-width: 28%;
+        font-size: 11px;
+    }
+
+    .voice-wave {
+        min-width: 0;
+        gap: 3px;
+    }
+
+    /* Message Input */
+
+    .input-area {
+        flex: 0 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+        width: 100%;
+        padding: 10px;
+        padding-bottom: max(10px, env(safe-area-inset-bottom));
+        border-top: 1px solid var(--border);
+    }
+
+    #language-select {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-height: 43px;
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    #user-input {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-width: 0;
+        min-height: 45px;
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    #mic-button,
+    #voice-toggle,
+    #send-button {
+        width: 100%;
+        min-width: 0;
+        min-height: 42px;
+        padding: 9px 5px;
+        font-size: 13px;
+    }
+
+    #mic-button {
+        font-size: 17px;
+    }
+
+    #voice-toggle {
+        white-space: nowrap;
+        font-size: 11px;
+    }
+
+    /* Personal Memories */
+
+    #memory-page {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        padding: 14px 12px;
+        overflow: hidden;
+    }
+
+    .memory-header {
+        flex: 0 0 auto;
+        gap: 8px;
+        padding-bottom: 13px;
+    }
+
+    .memory-header h2 {
+        font-size: 18px;
+    }
+
+    #back-button {
+        padding: 9px 10px;
+        font-size: 11px;
+    }
+
+    .memory-description {
+        flex: 0 0 auto;
+        margin: 12px 0;
+        font-size: 12px;
+    }
+
+    #memory-list {
+        flex: 1 1 0;
+        min-height: 0;
+        padding-right: 3px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .memory-item {
+        padding: 13px;
+        margin-bottom: 10px;
+    }
+
+    .memory-key {
+        font-size: 14px;
+    }
+
+    .memory-value {
+        font-size: 13px;
+    }
+
+    .memory-actions button {
+        flex: 1;
+        padding: 9px 6px;
+        font-size: 12px;
+    }
+
+    .add-memory-section {
+        flex: 0 0 auto;
+        margin-top: 12px;
+        padding-top: 12px;
+    }
+
+    .add-memory-section h3 {
+        margin-bottom: 9px;
+        font-size: 15px;
+    }
+
+    .add-memory-form {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .add-memory-form input,
+    .add-memory-form button {
+        width: 100%;
+        min-width: 0;
+        min-height: 42px;
+    }
+
+    /* Image Studio, Library and Plugins */
+
+    .tool-page {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        padding: 14px 11px;
+        gap: 12px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .tool-page-header {
+        flex: 0 0 auto;
+        gap: 8px;
+        padding-bottom: 12px;
+    }
+
+    .tool-page-header h2 {
+        font-size: 18px;
+    }
+
+    .tool-page-header button {
+        padding: 9px;
+        font-size: 11px;
+    }
+
+    .tool-help {
+        font-size: 12px;
+    }
+
+    .tool-card {
+        width: 100%;
+        min-width: 0;
+        padding: 13px;
+        gap: 10px;
+    }
+
+    .tool-card input,
+    .tool-card textarea {
+        width: 100%;
+        min-width: 0;
+        font-size: 13px;
+    }
+
+    .tool-card textarea {
+        min-height: 110px;
+    }
+
+    .library-upload-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .library-upload-row input,
+    .library-upload-row button {
+        width: 100%;
+    }
+
+    .library-file-row,
+    .plugin-row {
+        width: 100%;
+        min-width: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .library-file-actions {
+        display: flex;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .library-file-actions button {
+        flex: 1;
+    }
+
+    .library-download-link {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .generated-image-result img {
+        width: 100%;
+        height: auto;
+    }
+
+    /* Sidebar */
+
+    body.sidebar-open #sidebar {
+        position: fixed;
+        z-index: 100;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: min(82vw, 290px);
+        height: 100dvh;
+        max-height: 100dvh;
+        flex: 0 0 min(82vw, 290px);
+        overflow: hidden;
+        padding: 15px 12px;
+        border-radius: 0 18px 18px 0;
+    }
+
+    #sidebar-pinned,
+    #sidebar-recents,
+    #sidebar-archived {
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Prevent unwanted horizontal scrolling */
+
+    .chat-container,
+    #chat-page,
+    #memory-page,
+    .tool-page,
+    .tool-card,
+    .library-file-row,
+    .plugin-row {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    button {
+        touch-action: manipulation;
+    }
+}
+
+/* Small phones */
+
+@media (max-width: 380px) {
+
+    header h1 {
+        font-size: 20px;
+        letter-spacing: 2px;
+    }
+
+    #main-memory-button {
+        font-size: 10px;
+        padding: 7px;
+    }
+
+    .input-area {
+        gap: 6px;
+        padding: 8px;
+    }
+
+    #voice-toggle {
+        font-size: 10px;
+    }
+
+    .message {
+        max-width: 97%;
+    }
+}
+/* MOBILE INPUT BAR FIX */
+@media (max-width: 760px) {
+    .input-area {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        gap: 6px !important;
+        padding: 10px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    #language-select {
+        flex: 0 0 48px !important;
+        width: 48px !important;
+        min-width: 0 !important;
+        padding: 10px 2px !important;
+        font-size: 12px !important;
+    }
+
+    #user-input {
+        flex: 1 1 auto !important;
+        width: 0 !important;
+        min-width: 0 !important;
+        padding: 12px 10px !important;
+        font-size: 14px !important;
+    }
+
+    .input-area > button {
+        flex: 0 0 40px !important;
+        width: 40px !important;
+        min-width: 40px !important;
+        padding: 10px 4px !important;
+        white-space: nowrap !important;
+    }
+
+    #send-button {
+        flex: 0 0 54px !important;
+        width: 54px !important;
+        min-width: 54px !important;
+        padding: 10px 5px !important;
+    }
+}
+    
+
+    /* FINAL MOBILE POLISH
+       Desktop layout and all existing application behavior remain unchanged. */
+    @media (max-width: 760px) {
+        html, body {
+            width: 100%;
+            height: 100%;
+            min-height: 100%;
+            overflow: hidden;
+            overscroll-behavior: none;
+        }
+
+        body {
+            padding: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+
+        .app-layout {
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            min-height: 0;
+            max-width: none;
+            margin: 0;
+            gap: 0;
+            overflow: hidden;
+        }
+
+        .chat-container,
+        #chat-page {
+            width: 100%;
+            min-width: 0;
+            min-height: 0;
+            height: 100%;
+            max-width: none;
+            overflow: hidden;
+        }
+
+        #system-status-panel {
+            right: 0;
+            max-width: calc(100vw - 20px);
+        }
+
+        .active-chat-bar > div:last-child {
+            min-width: 0;
+            gap: 5px !important;
+        }
+
+        .system-status-wrap,
+        .active-chat-menu-wrap {
+            flex: 0 0 auto;
+        }
+
+        .input-area {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            gap: 5px !important;
+            width: 100% !important;
+            min-width: 0;
+            padding: 9px 8px !important;
+            padding-bottom: max(9px, env(safe-area-inset-bottom)) !important;
+            box-sizing: border-box !important;
+        }
+
+        #language-select {
+            flex: 0 0 68px !important;
+            width: 68px !important;
+            min-width: 0 !important;
+            min-height: 43px;
+            padding: 9px 3px !important;
+            font-size: 11px !important;
+        }
+
+        #user-input {
+            flex: 1 1 0 !important;
+            width: 0 !important;
+            min-width: 0 !important;
+            min-height: 43px;
+            padding: 10px 9px !important;
+            font-size: 14px !important;
+        }
+
+        .input-area > button {
+            flex: 0 0 39px !important;
+            width: 39px !important;
+            min-width: 39px !important;
+            min-height: 43px;
+            padding: 8px 2px !important;
+            font-size: 17px !important;
+            line-height: 1;
+        }
+
+        #mic-button {
+            font-size: 17px !important;
+        }
+
+        #voice-toggle {
+            flex-basis: 42px !important;
+            width: 42px !important;
+            min-width: 42px !important;
+            overflow: hidden;
+            font-size: 0 !important;
+            white-space: nowrap;
+        }
+
+        #voice-toggle::before {
+            content: "🔊";
+            display: inline-block;
+            font-size: 17px;
+        }
+
+        #voice-toggle.voice-off::before {
+            content: "🔇";
+        }
+
+        #send-button {
+            flex-basis: 53px !important;
+            width: 53px !important;
+            min-width: 53px !important;
+            font-size: 13px !important;
+        }
+
+        .memory-header,
+        .memory-description,
+        .add-memory-section {
+            flex-shrink: 0;
+        }
+
+        #memory-list {
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tool-page {
+            min-height: 0;
+            overflow-x: hidden;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tool-card,
+        .library-file-row,
+        .plugin-row {
+            min-width: 0;
+        }
+
+        .library-file-meta,
+        .plugin-row > div {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        body.sidebar-open #sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            z-index: 1000;
+            width: min(84vw, 300px);
+            height: 100vh;
+            height: 100dvh;
+            max-height: 100dvh;
+            overflow: hidden;
+            flex: 0 0 min(84vw, 300px);
+            padding: 15px 12px;
+            border-radius: 0 18px 18px 0;
+        }
+
+        #sidebar-pinned,
+        #sidebar-recents,
+        #sidebar-archived {
+            min-height: 0;
+            overflow-x: hidden;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        button,
+        select,
+        input {
+            touch-action: manipulation;
+        }
+    }
+
+    @media (max-width: 360px) {
+        .input-area {
+            gap: 4px !important;
+            padding-left: 6px !important;
+            padding-right: 6px !important;
+        }
+
+        #language-select {
+            flex-basis: 62px !important;
+            width: 62px !important;
+            font-size: 10px !important;
+        }
+
+        .input-area > button {
+            flex-basis: 36px !important;
+            width: 36px !important;
+            min-width: 36px !important;
+        }
+
+        #voice-toggle {
+            flex-basis: 38px !important;
+            width: 38px !important;
+            min-width: 38px !important;
+        }
+
+        #send-button {
+            flex-basis: 48px !important;
+            width: 48px !important;
+            min-width: 48px !important;
+        }
+
+        header h1 {
+            letter-spacing: 2px;
+        }
+    }
+
+    @media (max-width: 760px) and (orientation: landscape) {
+        header {
+            padding-top: 48px;
+            padding-bottom: 8px;
+        }
+
+        .brand-mark {
+            width: 32px;
+            height: 32px;
+            margin-bottom: 4px;
+            font-size: 16px;
+        }
+
+        header h1 {
+            font-size: 19px;
+        }
+
+        header p {
+            margin-top: 3px;
+        }
+
+        .header-actions {
+            margin-top: 5px;
+        }
+    }
+
     </style>
 </head>
 
