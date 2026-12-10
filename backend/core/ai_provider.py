@@ -10,7 +10,6 @@ from google import genai
 from google.genai import types
 
 
-# Load environment variables
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(PROJECT_ROOT / ".env")
 
@@ -81,10 +80,7 @@ def generate_with_gemini(messages):
 
     try:
         response = client.models.generate_content(
-            model=os.getenv(
-                "GEMINI_MODEL",
-                "gemini-3.8-flash"
-            ),
+            model=os.getenv("GEMINI_MODEL", "gemini-3.8-flash"),
             contents=conversation_contents,
             config=types.GenerateContentConfig(
                 system_instruction="\n\n".join(system_instructions),
@@ -107,10 +103,7 @@ def generate_with_openrouter(messages):
     if not api_key:
         raise RuntimeError("OpenRouter API key is missing.")
 
-    model = os.getenv(
-        "OPENROUTER_MODEL",
-        "openrouter/free"
-    )
+    model = os.getenv("OPENROUTER_MODEL", "openrouter/free")
 
     valid_messages = []
 
@@ -177,6 +170,10 @@ def generate_ai_response(messages):
     if provider == "ollama":
         return generate_with_ollama(messages)
 
+    # Explicit OpenRouter testing mode
+    if provider == "openrouter":
+        return generate_with_openrouter(messages)
+
     gemini_error = None
 
     # Gemini primary with one retry for temporary failures
@@ -211,7 +208,7 @@ def generate_ai_response(messages):
 
                 break
 
-    # Cloud backup
+    # Automatic cloud backup
     if os.getenv("OPENROUTER_API_KEY", "").strip():
         try:
             return generate_with_openrouter(messages)
